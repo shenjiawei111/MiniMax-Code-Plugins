@@ -25,7 +25,7 @@ Read before writes; use returned refs. Reuse read evidence while Project, timeli
 
 Keep independent read calls parallel. Structural writes on the same timeline stay serial. Group same-action items in one call and keep per-item timing, style, and highlight data inside each item. Only the live Tool Schema decides what may be combined. Read affected views after each atomic batch.
 
-Reuse `idempotency_key` only for identical, explicitly permitted retries. For `status_unknown`, confirm the receipt before taking any dependent write. For `async`, follow `job_id` and `next_action` until terminal. Business fields are in `result`; `noop` is final, `applied_with_warning` requires reporting warnings.
+Save a fresh UUID v4 before each edit. Reuse `idempotency_key` only for identical, explicitly permitted retries. For `status_unknown`, confirm the receipt before taking any dependent write. For `async`, follow `job_id` and `next_action` until terminal. Business fields are in `result`; `noop` is final, `applied_with_warning` requires reporting warnings.
 
 The Host handles OAuth; do not call `aixcut_login` first. Never use curl, direct database writes, invented server paths or results, bypass permissions, or expose tokens. Verify responses before reporting success.
 

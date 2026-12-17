@@ -2,6 +2,10 @@
 
 Use this reference after `aixcut-basics` and before selecting a Tool. Inspect existing Project state first when it can answer the question. Do not turn missing information into a fixed questionnaire.
 
+For manual export, awaiting_user_confirmation means the Studio dialog opened. Do not poll export_timeline_status or start another export. Confirm the download before reporting success. For asynchronous jobs, follow retry_after_seconds or next_action.after_seconds.
+
+On HTTP 429, pause for Retry-After. If missing, wait one minute before a single read probe. After a lost write response, reconcile the original receipt or job in the original project before any further edit. Never switch projects to retry. For audio_activation_required, ask the user to play once in the same Studio tab, then recheck once after playback stops.
+
 ## Choose one route
 
 | Route | Use when | Main Skill |
